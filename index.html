@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-static="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0e13">
+<title>CoinCall - paper desk</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon-64.png" sizes="64x64" type="image/png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoinCall">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="application-name" content="CoinCall">
+<meta name="description" content="CoinCall: read-only view of a Solana memecoin PAPER-trading desk. No real money.">
+</head>
+<body>
+<div id="ptr" class="ptr"><i></i><span>Pull to refresh</span></div>
+<header id="top">
+  <div class="brand"><span class="logo">C</span><div><b>CoinCall</b><small>Solana memecoin desk</small></div></div>
+  <div class="paper" title="The desk only simulates trades. No wallet, no keys, no real money.">PAPER ONLY &middot; NO REAL MONEY</div>
+  <button id="refresh" class="refresh" type="button" title="Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button><span id="refreshmsg" class="refreshmsg"></span><div id="livepill" class="livepill" hidden><i class="dot"></i><span>LIVE</span></div>
+  <div class="kpis">
+    <div class="kpi"><span>Desk</span><b id="k-status"><i class="dot"></i><em>loading</em></b><small id="k-hb">&nbsp;</small></div>
+    <div class="kpi"><span>Mode</span><b id="k-mode">PAPER</b><small id="k-since">&nbsp;</small></div>
+    <div class="kpi"><span>Bankroll</span><b id="k-bank">&nbsp;</b><small id="k-start">&nbsp;</small></div>
+    <div class="kpi"><span>P&amp;L</span><b id="k-pnl">&nbsp;</b><small id="k-open">&nbsp;</small></div>
+    <div class="kpi"><span>Coins scanned</span><b id="k-scanned">&nbsp;</b><small id="k-24h">&nbsp;</small></div>
+  </div>
+</header>
+<div id="offline" hidden>Can't reach the dashboard right now. Retrying&hellip;</div>
+<div class="shell">
+  <nav id="nav">
+    <a href="#/" data-p="home"><svg viewBox="0 0 24 24"><path d="M3 15h18v3H3zM6 12a3 3 0 1 0 0 .1M18 12a3 3 0 1 0 0 .1" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Assembly line</span></a>
+    <a href="#/report" data-p="report"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span>Report</span></a>
+    <div class="navnote">Read-only viewer.<br>Updates itself.</div>
+  </nav>
+  <main>
+    <section id="home">
+      <div class="scenebar">
+        <div><b>The line</b> <span class="muted">coins ride left to right. Coins appear as they arrive live. Tap a coin for details.</span></div>
+        <button id="pause" type="button">Pause</button>
+      </div>
+      <div id="scene"><div id="stage"></div><div id="beltnote" hidden>Waiting for new coins…</div></div>
+      <div class="muted small" id="scene-note"></div>
+      <div class="cols">
+        <div class="card"><h3>On the line right now</h3><div id="live-list"></div></div>
+        <div class="card"><h3>Latest coins that got past the quick checks</h3><div id="adv-list"></div></div>
+      </div>
+    </section>
+    <section id="report" hidden>
+      <div class="scenebar"><div><b>Report</b> <span class="muted" id="rep-range"></span></div>
+        <div class="seg" id="win"><button data-w="12h">12 h</button><button data-w="24h" class="on">24 h</button><button data-w="all">All</button></div></div>
+      <div id="rep"></div>
+    </section>
+    <footer>Times are Eastern. Everything here is read from the desk's own log files; nothing is estimated. Paper trading only. Not financial advice.</footer>
+  </main>
+</div>
+<div id="tip" hidden></div>
+<div id="modal" hidden><div class="mbox"><button id="mclose" type="button" aria-label="Close">&times;</button><div id="mbody"></div></div></div>
+<script src="app.js"></script>
+</body>
+</html>
